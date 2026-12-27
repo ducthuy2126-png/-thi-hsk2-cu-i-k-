@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề thi kết thúc HSK 2 (2.0) – Đề số 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; color: #222; }
+  .container { max-width: 1000px; margin: auto; background: #fff; padding: 30px 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .cover { text-align: center; padding: 25px 20px; border: 3px double #1a4d8f; border-radius: 10px; margin-bottom: 25px; background: #f8fbff; }
+  .cover h1 { color: #1a4d8f; margin: 0 0 8px; font-size: 26px; }
+  .cover .sub { color: #555; font-size: 15px; margin-bottom: 12px; }
+  .cover .guide { text-align: left; background: #fff; border: 1px solid #d6e2f0; border-radius: 8px; padding: 12px 18px; margin-top: 12px; font-size: 14px; line-height: 1.7; }
+  .cover .guide b { color: #1a4d8f; }
+  .info-box { display: flex; gap: 18px; flex-wrap: wrap; background: #eef4ff; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; }
+  .info-box label { font-weight: 600; display:block; margin-bottom:4px; }
+  .info-box input { padding: 8px 12px; border: 1px solid #b8c9e0; border-radius: 6px; font-size: 15px; min-width: 200px; }
+  .timer-bar { display: flex; align-items: center; justify-content: space-between; background: #fff3cd; border: 1px solid #ffe08a; padding: 10px 18px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; }
+  .timer-bar .time { font-size: 22px; color: #b35c00; font-family: monospace; }
+  .timer-bar.warning { background: #fde2e2; border-color: #f5a3a3; }
+  .timer-bar.warning .time { color: #c0392b; }
+  .section-title { background: #1a4d8f; color: #fff; padding: 10px 16px; border-radius: 6px; margin: 30px 0 15px; font-size: 17px; }
+  .passage-box { background: #f7f9fc; border-left: 4px solid #1a4d8f; padding: 14px 18px; margin-bottom: 14px; border-radius: 6px; line-height: 2; font-size: 16px; }
+  .passage-label { font-weight: 700; color: #1a4d8f; margin-bottom: 6px; display: block; }
+  .blank-num { display: inline-block; min-width: 42px; text-align: center; border-bottom: 2px solid #1a4d8f; color: #1a4d8f; font-weight: 700; margin: 0 4px; padding: 0 4px; }
+  .question { margin-bottom: 18px; padding: 12px 16px; border: 1px solid #e0e6ef; border-radius: 8px; background: #fafbfd; }
+  .question .q-text { font-weight: 600; margin-bottom: 8px; }
+  .level { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+  .level.easy { background: #d4efdf; color: #1e8449; }
+  .level.medium { background: #fdebd0; color: #b9770e; }
+  .level.hard { background: #fadbd8; color: #c0392b; }
+  .options label { display: block; padding: 5px 8px; cursor: pointer; border-radius: 5px; transition: background .15s; }
+  .options label:hover { background: #eef4ff; }
+  .options input { margin-right: 8px; }
+  .tf label { display: inline-block; margin-right: 20px; }
+  .order-input, .translate-input, .write-input { width: 100%; padding: 8px 10px; border: 1px solid #b8c9e0; border-radius: 6px; font-size: 15px; margin-top: 6px; }
+  .write-input { min-height: 110px; resize: vertical; font-family: inherit; }
+  .match-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .match-row .left { flex: 1; font-weight: 600; }
+  .match-row select { padding: 7px 10px; border: 1px solid #b8c9e0; border-radius: 6px; font-size: 15px; min-width: 240px; }
+  .btn-submit { display: block; margin: 35px auto 10px; background: #1a4d8f; color: #fff; border: none; padding: 14px 50px; font-size: 18px; border-radius: 8px; cursor: pointer; transition: background .2s; }
+  .btn-submit:hover { background: #143a6b; }
+  .btn-submit:disabled { background: #888; cursor: not-allowed; }
+  .btn-pdf { display: none; margin: 10px auto; background: #c0392b; color: #fff; border: none; padding: 14px 46px; font-size: 17px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .btn-pdf:hover { background: #a93226; }
+  .result-box { display: none; margin-top: 25px; padding: 20px; border-radius: 10px; background: #f0f7f0; border: 2px solid #27ae60; }
+  .result-box h2 { margin-top: 0; color: #1e8449; }
+  .score-big { font-size: 34px; font-weight: 700; color: #1a4d8f; }
+  .q-correct { border-color: #27ae60 !important; background: #f0fbf3 !important; }
+  .q-wrong { border-color: #e74c3c !important; background: #fdf0ef !important; }
+  .feedback { margin-top: 6px; font-size: 14px; line-height: 1.6; }
+  .feedback .ok { color: #1e8449; font-weight: 600; }
+  .feedback .no { color: #c0392b; font-weight: 600; }
+  .feedback .exp { color: #555; font-style: italic; }
+  .progress-bar-wrap { background: #e6ecf5; border-radius: 20px; height: 18px; overflow: hidden; margin-bottom: 8px; }
+  .progress-bar { height: 100%; width: 0%; background: #1a4d8f; transition: width .3s; border-radius: 20px; }
+  .progress-text { font-size: 14px; color: #555; margin-bottom: 18px; text-align:center; }
+  #pdfOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 99999; align-items: center; justify-content: center; }
+  #pdfOverlay .box { background: #fff; padding: 28px 40px; border-radius: 12px; text-align: center; min-width: 320px; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+  #pdfOverlay .box h3 { margin: 0 0 12px; color: #1a4d8f; }
+  #pdfOverlay .bar { height: 14px; background: #e6ecf5; border-radius: 10px; overflow: hidden; margin: 14px 0 8px; }
+  #pdfOverlay .bar > div { height: 100%; width: 0%; background: #1a4d8f; transition: width .2s; }
+  #pdfOverlay .pct { font-weight: 700; color: #1a4d8f; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff !important; padding: 0 !important; margin: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .container { box-shadow: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; border-radius: 0 !important; }
+    .btn-submit, .btn-pdf, .timer-bar, .progress-bar-wrap, .progress-text, #pdfOverlay { display: none !important; }
+    .info-box input { border: none !important; border-bottom: 1px solid #999 !important; background: transparent !important; }
+    .question, .passage-box, .section-title, .cover, .result-box { page-break-inside: avoid; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container" id="examPaper">
+
+  <div class="cover">
+    <h1>ĐỀ THI KẾT THÚC HỌC PHẦN HSK 2 (2.0) – ĐỀ SỐ 2</h1>
+    <div class="sub">Thời gian làm bài: 60 phút &nbsp;|&nbsp; Thang điểm: 10 &nbsp;|&nbsp; Tổng: 75 câu trắc nghiệm + 1 bài viết</div>
+    <div class="guide">
+      <b>HƯỚNG DẪN LÀM BÀI:</b><br>
+      1. Điền đầy đủ <b>Họ tên, Lớp, Mã học sinh</b> trước khi làm bài.<br>
+      2. Chọn <b>01 đáp án đúng nhất</b> cho mỗi câu trắc nghiệm; không để trống câu nào.<br>
+      3. Phần sắp xếp câu: viết câu hoàn chỉnh bằng Hán tự.<br>
+      4. Phần dịch: viết câu dịch đầy đủ, đúng ngữ pháp.<br>
+      5. Phần điền từ vào đoạn văn: chọn từ đúng điền vào chỗ trống (1)–(5).<br>
+      6. Phần viết đoạn văn: viết khoảng 50 chữ Hán về gia đình.<br>
+      7. Bài làm tự động lưu tạm; nếu lỡ đóng tab, mở lại sẽ khôi phục.<br>
+      8. Bấm <b>NỘP BÀI</b> khi hoàn thành. Hết giờ hệ thống tự nộp.<br>
+      9. Sau khi nộp, bấm <b>TẢI KẾT QUẢ PDF</b> để tải file trực tiếp về máy.
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div><label for="studentName">Họ và tên học sinh:</label><input type="text" id="studentName" placeholder="Nhập họ tên..."></div>
+    <div><label for="studentClass">Lớp:</label><input type="text" id="studentClass" placeholder="Nhập lớp..."></div>
+    <div><label for="studentId">Mã học sinh / SBD:</label><input type="text" id="studentId" placeholder="Nhập mã HS..."></div>
+    <div><label for="examDate">Ngày thi:</label><input type="date" id="examDate"></div>
+  </div>
+
+  <div class="timer-bar" id="timerBar">
+    <span>⏱ Thời gian còn lại:</span>
+    <span class="time" id="timerDisplay">60:00</span>
+  </div>
+
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-text" id="progressText">Đã làm: 0 / 76 câu</div>
+
+  <div class="section-title">PHẦN 1: Chọn đáp án đúng nhất để hoàn thành câu (20 câu – 2,0 điểm)</div>
+  <div id="part1"></div>
+
+  <div class="section-title">PHẦN 2: Đọc hiểu đoạn văn – Chọn đáp án đúng (10 câu – 1,5 điểm)</div>
+  <div id="part2"></div>
+
+  <div class="section-title">PHẦN 3: Đọc hiểu đoạn văn – Chọn Đúng hoặc Sai (5 câu – 0,75 điểm)</div>
+  <div id="part3"></div>
+
+  <div class="section-title">PHẦN 4: Sắp xếp các từ thành câu có nghĩa (10 câu – 1,5 điểm)</div>
+  <div id="part4"></div>
+
+  <div class="section-title">PHẦN 5: Nối câu hỏi với câu trả lời phù hợp (10 câu – 1,25 điểm)</div>
+  <div id="part5"></div>
+
+  <div class="section-title">PHẦN 6: Dịch câu Trung → Việt (10 câu – 1,5 điểm)</div>
+  <div id="part6"></div>
+
+  <div class="section-title">PHẦN 7: Dịch câu Việt → Trung (10 câu – 1,5 điểm)</div>
+  <div id="part7"></div>
+
+  <div class="section-title">PHẦN 8: Điền từ vào chỗ trống trong đoạn văn (5 câu – 0,75 điểm)</div>
+  <div id="part8"></div>
+
+  <div class="section-title">PHẦN 9: Viết đoạn văn ngắn (1 bài – 0,75 điểm, giáo viên chấm tay)</div>
+  <div id="part9"></div>
+
+  <button class="btn-submit" id="submitBtn" onclick="submitExam()">NỘP BÀI</button>
+
+  <div class="result-box" id="resultBox">
+    <h2>KẾT QUẢ BÀI THI – ĐỀ SỐ 2</h2>
+    <p><strong>Học sinh:</strong> <span id="resName"></span> &nbsp;|&nbsp; <strong>Lớp:</strong> <span id="resClass"></span> &nbsp;|&nbsp; <strong>Mã HS:</strong> <span id="resId"></span></p>
+    <p><strong>Điểm số (tự động):</strong> <span class="score-big" id="scoreDisplay"></span> / 10</p>
+    <p id="detailScore"></p>
+    <p id="teacherNote" style="color:#b9770e;font-weight:600;"></p>
+    <button class="btn-pdf" id="pdfBtn" onclick="downloadPDF()">📄 TẢI KẾT QUẢ PDF (TẢI TRỰC TIẾP)</button>
+  </div>
+
+</div>
+
+<div id="pdfOverlay">
+  <div class="box">
+    <h3>Đang tạo file PDF...</h3>
+    <div class="bar"><div id="pdfBarFill"></div></div>
+    <div class="pct" id="pdfPct">0%</div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ĐỀ SỐ 2 – DỮ LIỆU
+   ===================================================================== */
+
+// ---------- PHẦN 1: 20 câu trắc nghiệm ----------
+const part1Data = [
+  { q: "我 每 天 早上 六点 ______，然后 去 跑步。", opts: ["起床", "睡觉", "吃饭", "回家"], ans: 0, level: "easy", exp: "起床 = thức dậy, hợp ngữ cảnh buổi sáng." },
+  { q: "你 的 手机 是 新 的 吗？ 不，是 ______ 的。", opts: ["旧", "新", "大", "小"], ans: 0, level: "easy", exp: "Đối lập với 新 (mới) là 旧 (cũ)." },
+  { q: "他 的 身体 不 太 好，经常 ______。", opts: ["生病", "跑步", "游泳", "唱歌"], ans: 0, level: "easy", exp: "身体不好 → 经常生病." },
+  { q: "我 想 去 医院 ______ 我 的 朋友。", opts: ["看", "听", "说", "问"], ans: 0, level: "easy", exp: "看朋友 = thăm bạn." },
+  { q: "这 个 问题 太 难 了，我 不 ______。", opts: ["懂", "看", "听", "说"], ans: 0, level: "easy", exp: "不懂 = không hiểu." },
+  { q: "请 你 ______ 一下，我 马上 就 来。", opts: ["等", "走", "跑", "进"], ans: 0, level: "easy", exp: "等一下 = đợi một chút." },
+  { q: "他 的 妹妹 比 他 ______ 两 岁。", opts: ["小", "大", "高", "远"], ans: 0, level: "medium", exp: "妹妹 nhỏ hơn → 小." },
+  { q: "今天 天气 很 ______，我们 去 公园 玩儿 吧。", opts: ["晴", "阴", "雪", "雨"], ans: 0, level: "easy", exp: "Trời nắng đẹp → 晴." },
+  { q: "我 的 生日 是 五 月 ______ 日。", opts: ["一", "二", "十", "百"], ans: 2, level: "easy", exp: "Ngày 10 tháng 5 = 五月十日." },
+  { q: "今天 外面 很 冷，你 要 多 ______ 点 衣服。", opts: ["穿", "洗", "买", "送"], ans: 0, level: "easy", exp: "穿衣服 = mặc quần áo." },
+  { q: "妈妈 正在 厨房 做 ______，我 很 饿。", opts: ["作业", "饭", "车", "床"], ans: 1, level: "easy", exp: "做饭 = nấu cơm." },
+  { q: "他 每 天 坐 公共汽车 ______ 上班。", opts: ["去", "来", "回", "到"], ans: 0, level: "medium", exp: "去上班 = đi làm." },
+  { q: "你 的 房间 真 ______，我 的 房间 很 乱。", opts: ["干净", "脏", "忙", "累"], ans: 0, level: "easy", exp: "Đối lập với 乱 là 干净." },
+  { q: "我 不 会 游泳，你 ______ 我 吧。", opts: ["教", "问", "找", "等"], ans: 0, level: "medium", exp: "教 = dạy." },
+  { q: "这 件 衣服 太 ______ 了，我 没 有 那么 多 钱。", opts: ["便宜", "贵", "新", "白"], ans: 1, level: "easy", exp: "Không đủ tiền → 贵." },
+  { q: "他 的 眼睛 很 ______，像 他 的 妈妈。", opts: ["大", "小", "高", "长"], ans: 0, level: "easy", exp: "眼睛大 = mắt to." },
+  { q: "你 生 病 了，要 按 时 吃 ______。", opts: ["饭", "药", "水果", "鸡蛋"], ans: 1, level: "easy", exp: "吃药 = uống thuốc." },
+  { q: "从 我 家 到 学校 ______ 远，要 走 二十分钟。", opts: ["很", "太", "不", "别"], ans: 0, level: "medium", exp: "很远 = rất xa." },
+  { q: "我们 一起 去 打 ______ 吧，我 很 喜欢 运动。", opts: ["篮球", "足球", "乒乓球", "羽毛球"], ans: 0, level: "easy", exp: "打篮球 = chơi bóng rổ." },
+  { q: "你 知道 他 的 手机 号码 吗？ 我 ______ 知道。", opts: ["不", "没", "别", "要"], ans: 0, level: "easy", exp: "Phủ định hiện tại dùng 不." }
+];
+
+// ---------- PHẦN 2: 3 đoạn văn dài, tổng 10 câu ABCD ----------
+const part2Data = [
+  {
+    label: "Đoạn văn 1",
+    passage: "我 叫 王小红，今年 十八 岁。我 是 一 个 中学生。我 的 学校 不 太 大，但是 很 干净。学校 旁边 有 一 个 小 公园，我 和 朋友 经常 去 那儿 玩儿。我 的 教室 在 二 楼，教室 里 有 三十 个 学生。我们 的 老师 姓 李，她 很 年轻，也 很 有意思。她 每 天 早上 七点 半 来 学校。我 很 喜欢 她 的 课。",
+    questions: [
+      { q: "王小红 是 做 什么 的？", opts: ["老师", "学生", "服务员", "医生"], ans: 1, level: "easy", exp: "原文: 我 是 一 个 中学生." },
+      { q: "学校 旁边 有 什么？", opts: ["图书馆", "小 公园", "医院", "机场"], ans: 1, level: "easy", exp: "原文: 学校 旁边 有 一 个 小 公园." },
+      { q: "王小红 的 教室 在 几 楼？", opts: ["一 楼", "二 楼", "三 楼", "四 楼"], ans: 1, level: "easy", exp: "原文: 教室 在 二 楼." },
+      { q: "李 老师 每 天 几点 来 学校？", opts: ["七点", "七点 半", "八点", "八点 半"], ans: 1, level: "easy", exp: "原文: 七点 半 来 学校." }
+    ]
+  },
+  {
+    label: "Đoạn văn 2",
+    passage: "上 个 周末，我 和 我 的 哥哥 一起 去 火车站。我们 想 去 上海 看 我 的 爷爷。火车 票 不 太 贵，一 百 块 钱。我们 早上 八点 上 火车，中午 十二点 到 上海。爷爷 很 高兴，给 我们 做 了 很 多 好吃 的 菜。晚上，我们 在 爷爷 家 看 电视，聊天儿。星期天 下午，我们 就 回家 了。",
+    questions: [
+      { q: "我 和 哥哥 去 哪儿？", opts: ["机场", "火车站", "宾馆", "公司"], ans: 1, level: "easy", exp: "原文: 去 火车站." },
+      { q: "我们 去 上海 看 谁？", opts: ["爸爸", "妈妈", "爷爷", "老师"], ans: 2, level: "easy", exp: "原文: 看 我 的 爷爷." },
+      { q: "火车 票 多 少 钱？", opts: ["五 十 块", "一 百 块", "两 百 块", "三 百 块"], ans: 1, level: "easy", exp: "原文: 一 百 块 钱." },
+      { q: "我们 星期天 下午 做 什么？", opts: ["去 公园", "回家", "去 学校", "去 商店"], ans: 1, level: "easy", exp: "原文: 星期天 下午, 我们 就 回家 了." }
+    ]
+  },
+  {
+    label: "Đoạn văn 3",
+    passage: "我 的 姐姐 是 一 名 服务员。她 在 一 家 大 宾馆 工作。她 每 天 早上 八点 上班，晚上 六点 下班。她 的 工作 很 忙，但是 她 很 喜欢。她 经常 帮 客人 拿 东西、介绍 菜。周末 的 时候，她 有时 去 商店 买 衣服，有时 在 家 做 饭。她 做 的 饭 很 好吃。我 很 喜欢 我 的 姐姐。",
+    questions: [
+      { q: "姐姐 是 做 什么 的？", opts: ["老师", "服务员", "医生", "学生"], ans: 1, level: "easy", exp: "原文: 姐姐 是 一 名 服务员." },
+      { q: "姐姐 在 哪儿 工作？", opts: ["学校", "医院", "宾馆", "公司"], ans: 2, level: "easy", exp: "原文: 在 一 家 大 宾馆 工作." },
+      { q: "姐姐 每 天 几点 下班？", opts: ["五点", "六点", "七点", "八点"], ans: 1, level: "easy", exp: "原文: 晚上 六点 下班." },
+      { q: "周末 姐姐 有时 做 什么？", opts: ["去 游泳", "去 商店 买 衣服 或者 在 家 做 饭", "去 机场", "去 学校"], ans: 1, level: "medium", exp: "原文: 有时 去 商店 买 衣服, 有时 在 家 做 饭." }
+    ]
+  }
+];
+
+// ---------- PHẦN 3: 2 đoạn văn dài, tổng 5 nhận định Đúng/Sai ----------
+const part3Data = [
+  {
+    label: "Đoạn văn 1",
+    passage: "小红 是 一 个 很 喜欢 唱歌 的 女孩。她 每 天 晚上 都 要 唱歌。她 的 声音 很 好，大家 都 喜欢 听 她 唱歌。她 还 喜欢 跳舞，经常 和 朋友 一起 去 跳舞。上 个 月，她 去 参加 了 一 个 唱歌 比赛，得 了 第一 名。她 的 爸爸 妈妈 都 很 高兴。",
+    statements: [
+      { text: "小红 每 天 晚上 都 唱歌。", ans: true, level: "easy", exp: "原文: 每 天 晚上 都 要 唱歌." },
+      { text: "小红 不 喜欢 跳舞。", ans: false, level: "easy", exp: "原文: 她 还 喜欢 跳舞 →  nhận định sai." },
+      { text: "小红 唱歌 比赛 得 了 第一 名。", ans: true, level: "easy", exp: "原文: 得 了 第一 名." }
+    ]
+  },
+  {
+    label: "Đoạn văn 2",
+    passage: "我 的 爸爸 是 一 名 医生。他 在 一 个 大 医院 工作。他 每 天 早上 七点 去 医院，晚上 七点 回家。他 很 忙，经常 不 能 和 我们 一起 吃 晚饭。但是 他 很 喜欢 他 的 工作。周末 的 时候，他 经常 带 我 去 公园 玩儿，或者 在 家 看 书。",
+    statements: [
+      { text: "爸爸 在 一 个 小 医院 工作。", ans: false, level: "easy", exp: "原文: 大 医院 →  không phải 小 医院." },
+      { text: "爸爸 每 天 晚上 七点 回家。", ans: true, level: "easy", exp: "原文: 晚上 七点 回家." }
+    ]
+  }
+];
+
+// ---------- PHẦN 4: 10 câu sắp xếp ----------
+const part4Data = [
+  { words: ["他", "每 天", "晚上", "看 书"], ans: "他每天晚上看书", keywords: ["他", "每天", "晚上", "看书"], level: "easy" },
+  { words: ["她", "的", "头发", "很 长"], ans: "她的头发很长", keywords: ["她", "头发", "很长"], level: "easy" },
+  { words: ["你", "喜欢", "喝", "什么"], ans: "你喜欢喝什么", keywords: ["你", "喜欢", "喝", "什么"], level: "easy" },
+  { words: ["我们", "一起", "去", "游泳"], ans: "我们一起去游泳", keywords: ["我们", "一起", "去", "游泳"], level: "easy" },
+  { words: ["这 个", "苹果", "真", "好吃"], ans: "这个苹果真好吃", keywords: ["这个", "苹果", "真", "好吃"], level: "easy" },
+  { words: ["我", "不", "知道", "她 的", "电话"], ans: "我不知道她的电话", keywords: ["我", "不", "知道", "她", "电话"], level: "medium" },
+  { words: ["爸爸", "正在", "看", "报纸"], ans: "爸爸正在看报纸", keywords: ["爸爸", "正在", "看", "报纸"], level: "easy" },
+  { words: ["她", "比", "我", "小"], ans: "她比我小", keywords: ["她", "比", "我", "小"], level: "medium" },
+  { words: ["请", "你", "帮", "我"], ans: "请你帮我", keywords: ["请", "你", "帮", "我"], level: "easy" },
+  { words: ["我", "想", "去", "商店", "买", "东西"], ans: "我想去商店买东西", keywords: ["我", "想", "去", "商店", "买", "东西"], level: "hard" }
+];
+
+// ---------- PHẦN 5: 10 câu nối ----------
+const part5Data = [
+  { left: "你 姓 什么？", right: "我 姓 王。", options: ["我 姓 王。", "我 很 好。", "在 学校。", "我 去 旅游。"], level: "easy" },
+  { left: "你 的 家 在 哪儿？", right: "在 北京。", options: ["在 北京。", "我 很 忙。", "我 喜欢 咖啡。", "我 的 妈妈。"], level: "easy" },
+  { left: "你 今天 舒服 吗？", right: "不 太 舒服。", options: ["不 太 舒服。", "我 去 旅游。", "我 很 高。", "我 喜欢 跑步。"], level: "medium" },
+  { left: "这 个 苹果 多 少 钱？", right: "三 块。", options: ["三 块。", "很 好吃。", "在 学校。", "我 的 姐姐。"], level: "easy" },
+  { left: "你 喜欢 什么 水果？", right: "我 喜欢 西瓜。", options: ["我 喜欢 西瓜。", "我 很 忙。", "我 去 机场。", "我 的 眼睛。"], level: "easy" },
+  { left: "你 的 生日 是 几 月？", right: "是 六 月。", options: ["是 六 月。", "我 去 旅游。", "我 很 高兴。", "我 不 知道。"], level: "medium" },
+  { left: "你 怎么 去 学校？", right: "我 走 路 去。", options: ["我 走 路 去。", "我 很 忙。", "我 喜欢 咖啡。", "我 的 妹妹。"], level: "medium" },
+  { left: "你 喜欢 打 篮球 吗？", right: "我 很 喜欢。", options: ["我 很 喜欢。", "我 去 旅游。", "我 很 高。", "我 的 房间。"], level: "easy" },
+  { left: "你 的 姐姐 是 做什么 的？", right: "她 是 老师。", options: ["她 是 老师。", "我 很 好。", "我 去 机场。", "我 喜欢 咖啡。"], level: "medium" },
+  { left: "你 为什么 不 吃 饭？", right: "因为 我 不 饿。", options: ["因为 我 不 饿。", "我 很 高。", "我 去 旅游。", "我 喜欢 跑步。"], level: "hard" }
+];
+
+// ---------- PHẦN 6: 10 câu dịch Trung → Việt ----------
+const part6Data = [
+  { cn: "他 每 天 晚上 看 书。", keywords: ["anh", "ấy", "mỗi", "ngày", "tối", "đọc", "sách"], level: "easy" },
+  { cn: "她 的 头发 很 长。", keywords: ["tóc", "của", "cô", "ấy", "rất", "dài"], level: "easy" },
+  { cn: "这 个 苹果 真 好吃。", keywords: ["quả", "táo", "này", "thật", "ngon"], level: "easy" },
+  { cn: "我 不 知道 她 的 电话。", keywords: ["không", "biết", "điện", "thoại", "cô", "ấy"], level: "medium" },
+  { cn: "爸爸 正在 看 报纸。", keywords: ["bố", "đang", "đọc", "báo"], level: "easy" },
+  { cn: "我们 一起 去 游泳 吧。", keywords: ["chúng", "tôi", "cùng", "đi", "bơi"], level: "easy" },
+  { cn: "你 生 病 了，要 多 休息。", keywords: ["bạn", "bị", "bệnh", "phải", "nghỉ", "ngơi"], level: "medium" },
+  { cn: "她 比 我 小 两 岁。", keywords: ["cô", "ấy", "nhỏ", "hơn", "tôi", "hai", "tuổi"], level: "medium" },
+  { cn: "我 的 哥哥 在 公司 工作。", keywords: ["anh", "trai", "của", "tôi", "làm", "công", "ty"], level: "easy" },
+  { cn: "今天 天气 很 晴，我们 去 公园 吧。", keywords: ["hôm", "nay", "thời", "tiết", "nắng", "chúng", "tôi", "đi", "công", "viên"], level: "hard" }
+];
+
+// ---------- PHẦN 7: 10 câu dịch Việt → Trung ----------
+const part7Data = [
+  { vi: "Tôi mỗi ngày đều đọc sách.", keywords: ["我", "每天", "看书"], level: "easy" },
+  { vi: "Cô ấy nhỏ hơn tôi hai tuổi.", keywords: ["她", "比", "我", "小", "两", "岁"], level: "medium" },
+  { vi: "Bạn thích uống gì?", keywords: ["你", "喜欢", "喝", "什么"], level: "easy" },
+  { vi: "Chúng ta cùng đi bơi nhé.", keywords: ["我们", "一起", "去", "游泳"], level: "easy" },
+  { vi: "Quả táo này thật ngon.", keywords: ["这个", "苹果", "真", "好吃"], level: "easy" },
+  { vi: "Tôi không biết số điện thoại của cô ấy.", keywords: ["我", "不", "知道", "她", "电话"], level: "medium" },
+  { vi: "Bố đang đọc báo.", keywords: ["爸爸", "正在", "看", "报纸"], level: "easy" },
+  { vi: "Xin bạn giúp tôi.", keywords: ["请", "你", "帮", "我"], level: "easy" },
+  { vi: "Tôi muốn đi cửa hàng mua đồ.", keywords: ["我", "想", "去", "商店", "买", "东西"], level: "hard" },
+  { vi: "Hôm nay thời tiết rất nắng.", keywords: ["今天", "天气", "很", "晴"], level: "medium" }
+];
+
+/* ---------- PHẦN 8: ĐOẠN VĂN CÓ 5 CHỖ TRỐNG ĐÁNH SỐ ---------- */
+const part8PassageParts = [
+  "我 的 家 有 三 口 人：爸爸、妈妈 和 我。爸爸 是 一 名 司机，他 每 天 早上 六点 ",
+  "。妈妈 是 一 名 护士，她 在 一 个 医院 工作。我 是 一 个 小学生，我 最 喜欢 的 运动 是 ",
+  "。周末 的 时候，我们 一家人 经常 一起 去 ",
+  "玩儿。我 的 妈妈 做 的 饭 很 ",
+  "，我 很 喜欢 吃。我们 一家人 非常 ",
+  "。"
+];
+const part8Questions = [
+  { blankNo: 1, opts: ["上班", "上学", "下班", "回家"], ans: 0, level: "easy", exp: "Đi làm → 上班." },
+  { blankNo: 2, opts: ["踢足球", "打篮球", "看书", "唱歌"], ans: 0, level: "easy", exp: "运动 → 踢足球." },
+  { blankNo: 3, opts: ["公园", "学校", "医院", "机场"], ans: 0, level: "easy", exp: "Đi chơi công viên → 公园." },
+  { blankNo: 4, opts: ["好吃", "贵", "远", "忙"], ans: 0, level: "easy", exp: "饭很好吃 = cơm ngon." },
+  { blankNo: 5, opts: ["快乐", "忙", "累", "远"], ans: 0, level: "easy", exp: "非常快乐 = rất vui." }
+];
+
+const part9Prompt = "请 用 汉语 写 一 段 话，介绍 你 的 家庭。（约 50 个字）\nHãy viết một đoạn văn khoảng 50 chữ Hán giới thiệu về gia đình bạn.";
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function levelBadge(level) {
+  if (!level) return "";
+  const map = { easy: "Dễ", medium: "Trung bình", hard: "Khó" };
+  return `<span class="level ${level}">${map[level] || level}</span>`;
+}
+
+function renderPart1() {
+  const el = document.getElementById("part1");
+  part1Data.forEach((item, i) => {
+    let optsHtml = "";
+    item.opts.forEach((opt, j) => { optsHtml += `<label><input type="radio" name="p1_${i}" value="${j}"> ${opt}</label>`; });
+    el.innerHTML += `<div class="question" id="q_p1_${i}"><div class="q-text">Câu ${i + 1}: ${item.q} ${levelBadge(item.level)}</div><div class="options">${optsHtml}</div><div class="feedback" id="fb_p1_${i}"></div></div>`;
+  });
+}
+
+function renderPart2() {
+  const el = document.getElementById("part2");
+  let qIndex = 0;
+  part2Data.forEach((group) => {
+    let qHtml = "";
+    group.questions.forEach((item) => {
+      let optsHtml = "";
+      item.opts.forEach((opt, j) => { optsHtml += `<label><input type="radio" name="p2_${qIndex}" value="${j}"> ${opt}</label>`; });
+      qHtml += `<div class="question" id="q_p2_${qIndex}"><div class="q-text">Câu ${qIndex + 1}: ${item.q} ${levelBadge(item.level)}</div><div class="options">${optsHtml}</div><div class="feedback" id="fb_p2_${qIndex}"></div></div>`;
+      qIndex++;
+    });
+    el.innerHTML += `<div class="passage-box"><span class="passage-label">${group.label}</span>${group.passage}</div>${qHtml}`;
+  });
+}
+
+function renderPart3() {
+  const el = document.getElementById("part3");
+  let qIndex = 0;
+  part3Data.forEach((group) => {
+    let qHtml = "";
+    group.statements.forEach((item) => {
+      qHtml += `<div class="question" id="q_p3_${qIndex}"><div class="q-text">Câu ${qIndex + 1}: Nhận định: "${item.text}" ${levelBadge(item.level)}</div><div class="options tf"><label><input type="radio" name="p3_${qIndex}" value="true"> Đúng</label><label><input type="radio" name="p3_${qIndex}" value="false"> Sai</label></div><div class="feedback" id="fb_p3_${qIndex}"></div></div>`;
+      qIndex++;
+    });
+    el.innerHTML += `<div class="passage-box"><span class="passage-label">${group.label}</span>${group.passage}</div>${qHtml}`;
+  });
+}
+
+function renderPart4() {
+  const el = document.getElementById("part4");
+  part4Data.forEach((item, i) => {
+    el.innerHTML += `<div class="question" id="q_p4_${i}"><div class="q-text">Câu ${i + 1}: Sắp xếp: ${item.words.join(" / ")} ${levelBadge(item.level)}</div><input type="text" class="order-input" id="p4_${i}" placeholder="Viết câu hoàn chỉnh bằng Hán tự..."><div class="feedback" id="fb_p4_${i}"></div></div>`;
+  });
+}
+
+function renderPart5() {
+  const el = document.getElementById("part5");
+  part5Data.forEach((item, i) => {
+    let optsHtml = `<option value="">-- Chọn câu trả lời --</option>`;
+    item.options.forEach((opt, j) => { optsHtml += `<option value="${j}">${opt}</option>`; });
+    el.innerHTML += `<div class="question" id="q_p5_${i}"><div class="match-row"><div class="left">Câu ${i + 1}: ${item.left} ${levelBadge(item.level)}</div><select id="p5_${i}">${optsHtml}</select></div><div class="feedback" id="fb_p5_${i}"></div></div>`;
+  });
+}
+
+function renderPart6() {
+  const el = document.getElementById("part6");
+  part6Data.forEach((item, i) => {
+    el.innerHTML += `<div class="question" id="q_p6_${i}"><div class="q-text">Câu ${i + 1}: ${item.cn} ${levelBadge(item.level)}</div><input type="text" class="translate-input" id="p6_${i}" placeholder="Dịch sang tiếng Việt..."><div class="feedback" id="fb_p6_${i}"></div></div>`;
+  });
+}
+
+function renderPart7() {
+  const el = document.getElementById("part7");
+  part7Data.forEach((item, i) => {
+    el.innerHTML += `<div class="question" id="q_p7_${i}"><div class="q-text">Câu ${i + 1}: ${item.vi} ${levelBadge(item.level)}</div><input type="text" class="translate-input" id="p7_${i}" placeholder="Dịch sang tiếng Trung..."><div class="feedback" id="fb_p7_${i}"></div></div>`;
+  });
+}
+
+function renderPart8() {
+  const el = document.getElementById("part8");
+  let passageHtml = "";
+  for (let i = 0; i < part8PassageParts.length; i++) {
+    passageHtml += part8PassageParts[i];
+    if (i < part8Questions.length) {
+      const num = part8Questions[i].blankNo;
+      passageHtml += ` <span class="blank-num">(${num}) ______</span> `;
+    }
+  }
+  el.innerHTML += `<div class="passage-box"><span class="passage-label">Đoạn văn (5 chỗ trống được đánh số 1–5)</span>${passageHtml}</div>`;
+  part8Questions.forEach((item, i) => {
+    let optsHtml = "";
+    item.opts.forEach((opt, j) => { optsHtml += `<label><input type="radio" name="p8_${i}" value="${j}"> ${opt}</label>`; });
+    el.innerHTML += `<div class="question" id="q_p8_${i}"><div class="q-text">Câu ${i + 1} – Chỗ trống (${item.blankNo}): Chọn từ điền đúng ${levelBadge(item.level)}</div><div class="options">${optsHtml}</div><div class="feedback" id="fb_p8_${i}"></div></div>`;
+  });
+}
+
+function renderPart9() {
+  const el = document.getElementById("part9");
+  el.innerHTML += `<div class="question" id="q_p9"><div class="q-text">${part9Prompt.replace(/\n/g, "<br>")} ${levelBadge("hard")}</div><textarea class="write-input" id="p9_text" placeholder="Viết đoạn văn bằng Hán tự (khoảng 50 chữ)..."></textarea><div class="feedback" id="fb_p9"></div></div>`;
+}
+
+renderPart1(); renderPart2(); renderPart3(); renderPart4(); renderPart5(); renderPart6(); renderPart7(); renderPart8(); renderPart9();
+
+/* =====================================================================
+   LOCALSTORAGE (đề 2 dùng key riêng)
+   ===================================================================== */
+const STORAGE_KEY = "hsk2_exam_draft_v2_de2";
+const SUBMITTED_KEY = "hsk2_exam_submitted_v2_de2";
+
+function saveDraft() {
+  const data = {};
+  document.querySelectorAll('input[type="radio"]:checked').forEach(el => { data[el.name] = el.value; });
+  document.querySelectorAll('select').forEach(el => { if (el.id && el.value) data[el.id] = el.value; });
+  document.querySelectorAll('input[type="text"], textarea').forEach(el => { if (el.id && el.value) data[el.id] = el.value; });
+  ["studentName","studentClass","studentId","examDate"].forEach(id => { const el = document.getElementById(id); if (el && el.value) data[id] = el.value; });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function loadDraft() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  try {
+    const data = JSON.parse(raw);
+    Object.keys(data).forEach(key => {
+      const val = data[key];
+      const radio = document.querySelector(`input[name="${key}"][value="${val}"]`);
+      if (radio) { radio.checked = true; return; }
+      const el = document.getElementById(key);
+      if (el) el.value = val;
+    });
+  } catch(e) {}
+}
+
+function clearDraft() { localStorage.removeItem(STORAGE_KEY); }
+document.addEventListener("change", saveDraft);
+document.addEventListener("input", saveDraft);
+
+/* =====================================================================
+   TIMER
+   ===================================================================== */
+let timeLeft = 60 * 60;
+let timerInterval = null;
+let examSubmitted = false;
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (examSubmitted) return;
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) { clearInterval(timerInterval); alert("Hết giờ làm bài! Hệ thống sẽ tự động nộp bài."); submitExam(true); }
+  }, 1000);
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+  document.getElementById("timerDisplay").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  const bar = document.getElementById("timerBar");
+  if (timeLeft <= 300) bar.classList.add("warning"); else bar.classList.remove("warning");
+}
+
+/* =====================================================================
+   PROGRESS
+   ===================================================================== */
+function updateProgress() {
+  let done = 0;
+  for (let i = 0; i < part1Data.length; i++) if (document.querySelector(`input[name="p1_${i}"]:checked`)) done++;
+  let p2Total = 0; part2Data.forEach(g => p2Total += g.questions.length);
+  for (let i = 0; i < p2Total; i++) if (document.querySelector(`input[name="p2_${i}"]:checked`)) done++;
+  let p3Total = 0; part3Data.forEach(g => p3Total += g.statements.length);
+  for (let i = 0; i < p3Total; i++) if (document.querySelector(`input[name="p3_${i}"]:checked`)) done++;
+  part4Data.forEach((_, i) => { const el = document.getElementById(`p4_${i}`); if (el && el.value.trim()) done++; });
+  part5Data.forEach((_, i) => { const el = document.getElementById(`p5_${i}`); if (el && el.value) done++; });
+  part6Data.forEach((_, i) => { const el = document.getElementById(`p6_${i}`); if (el && el.value.trim()) done++; });
+  part7Data.forEach((_, i) => { const el = document.getElementById(`p7_${i}`); if (el && el.value.trim()) done++; });
+  part8Questions.forEach((_, i) => { if (document.querySelector(`input[name="p8_${i}"]:checked`)) done++; });
+  const p9 = document.getElementById("p9_text"); if (p9 && p9.value.trim()) done++;
+  const total = 76;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressText").textContent = `Đã làm: ${done} / ${total} câu`;
+}
+document.addEventListener("change", updateProgress);
+document.addEventListener("input", updateProgress);
+
+/* =====================================================================
+   CHẤM ĐIỂM
+   ===================================================================== */
+function normalize(str) { return str.toLowerCase().replace(/[.,!?;:，。！？；：、]/g, "").replace(/\s+/g, " ").trim(); }
+function checkKeywords(userAnswer, keywords) {
+  const norm = normalize(userAnswer);
+  if (!norm) return false;
+  let matched = 0;
+  keywords.forEach(k => { if (norm.includes(normalize(k))) matched++; });
+  return matched >= Math.ceil(keywords.length * 0.7);
+}
+
+let totalScore = 0;
+
+function submitExam(auto = false) {
+  if (examSubmitted) return;
+  const name = document.getElementById("studentName").value.trim();
+  if (!auto && !name) { alert("Vui lòng nhập họ tên học sinh trước khi nộp bài!"); return; }
+  if (!auto) {
+    let done = 0;
+    for (let i = 0; i < part1Data.length; i++) if (document.querySelector(`input[name="p1_${i}"]:checked`)) done++;
+    let p2Total = 0; part2Data.forEach(g => p2Total += g.questions.length);
+    for (let i = 0; i < p2Total; i++) if (document.querySelector(`input[name="p2_${i}"]:checked`)) done++;
+    let p3Total = 0; part3Data.forEach(g => p3Total += g.statements.length);
+    for (let i = 0; i < p3Total; i++) if (document.querySelector(`input[name="p3_${i}"]:checked`)) done++;
+    part4Data.forEach((_, i) => { const el = document.getElementById(`p4_${i}`); if (el && el.value.trim()) done++; });
+    part5Data.forEach((_, i) => { const el = document.getElementById(`p5_${i}`); if (el && el.value) done++; });
+    part6Data.forEach((_, i) => { const el = document.getElementById(`p6_${i}`); if (el && el.value.trim()) done++; });
+    part7Data.forEach((_, i) => { const el = document.getElementById(`p7_${i}`); if (el && el.value.trim()) done++; });
+    part8Questions.forEach((_, i) => { if (document.querySelector(`input[name="p8_${i}"]:checked`)) done++; });
+    const p9 = document.getElementById("p9_text"); if (p9 && p9.value.trim()) done++;
+    const missing = 76 - done;
+    if (!confirm(`Bạn có chắc chắn nộp bài?\nCòn ${missing} câu/bài chưa làm.`)) return;
+  }
+
+  examSubmitted = true;
+  clearInterval(timerInterval);
+
+  let score = 0;
+  const sectionScores = { p1:0, p2:0, p3:0, p4:0, p5:0, p6:0, p7:0, p8:0, p9:0 };
+
+  part1Data.forEach((item, i) => {
+    const qEl = document.getElementById(`q_p1_${i}`);
+    const selected = document.querySelector(`input[name="p1_${i}"]:checked`);
+    const fb = document.getElementById(`fb_p1_${i}`);
+    const userVal = selected ? parseInt(selected.value) : -1;
+    const isCorrect = userVal === item.ans;
+    qEl.classList.add(isCorrect ? "q-correct" : "q-wrong");
+    fb.innerHTML = isCorrect ? `<span class="ok">✔ Đúng</span> <span class="exp">${item.exp || ""}</span>` : `<span class="no">✘ Sai. Đáp án đúng: ${item.opts[item.ans]}</span> <span class="exp">${item.exp || ""}</span>`;
+    if (isCorrect) { score += 0.1; sectionScores.p1 += 0.1; }
+  });
+
+  let p2Index = 0;
+  part2Data.forEach((group) => {
+    group.questions.forEach((item) => {
+      const i = p2Index;
+      const qEl = document.getElementById(`q_p2_${i}`);
+      const selected = document.querySelector(`input[name="p2_${i}"]:checked`);
+      const fb = document.getElementById(`fb_p2_${i}`);
+      const userVal = selected ? parseInt(selected.value) : -1;
+      const isCorrect = userVal === item.ans;
+      qEl.classList.add(isCorrect ? "q-correct" : "q-wrong");
+      fb.innerHTML = isCorrect ? `<span class="ok">✔ Đúng</span> <span class="exp">${item.exp || ""}</span>` : `<span class="no">✘ Sai. Đáp án đúng: ${item.opts[item.ans]}</span> <span class="exp">${item.exp || ""}</span>`;
+      if (isCorrect) { score += 0.15; sectionScores.p2 += 0.15; }
+      p2Index++;
+    });
+  });
+
+  let p3Index = 0;
+  part3Data.forEach((group) => {
+    group.statements.forEach((item) => {
+      const i = p3Index;
+      const qEl = document.getElementById(`q_p3_${i}`);
+      const selected = document.querySelector(`input[name="p3_${i}"]:checked`);
+      const fb = document.getElementById(`fb_p3_${i}`);
+      const userVal = selected ? selected.value === "true" : null;
+      const isCorrect = userVal === item.ans;
+      qEl.classList.add(isCorrect ? "q-correct" : "q-wrong");
+      fb.innerHTML = isCorrect ? `<span class="ok">✔ Đúng</span> <span class="exp">${item.exp || ""}</span>` : `<span class="no">✘ Sai. Đáp án đúng: ${item.ans ? "Đúng" : "Sai"}</span> <span class="exp">${item.exp || ""}</span>`;
+      if (isCorrect) { score += 0.15; sectionScores.p3 += 0.15; }
+      p3Index++;
+    });
+  });
+
+  part4Data.forEach((item, i) => {
+    const qEl = document.getElementById(`q_p4_${i}`);
+    const input = document.getElementById(`p4_${i}`);
+    const fb = document.getElementById(`fb_p4_${i}`);
+    const isCorrect = checkKeywords(input.value, item.keywords);
+    qEl.classList.add(isCorrect ? "q-correct" : "q-wrong");
+    fb.innerHTML = isCorrect ? `<span class="ok">✔ Đúng</span>` : `<span class="no">✘ Sai. Câu đúng: ${item.ans}</span>`;
+    if (isCorrect) { score += 0.15; sectionScores.p4 += 0.15; }
+  });
+
+  part5Data.forEach((item, i) => {
+    const qEl = document.getElementById(`q_p5_${i}`);
+    const sel = document.getElementById(`p5_${i}`);
+    const fb = document.getElementById(`fb_p5_${i}`);
+    const correctIndex = item.options.indexOf(item.right);
+    const isCorrect = sel.value === String(correctIndex);
+    qEl.classList.add(isCorrect ? "q-correct" : "q-wrong");
+    fb.innerHTML = isCorrect ? `<span class="ok">✔ Đúng</span>` : `<span class="no">✘ Sai. Đáp án đúng: ${item.right}</span>`;
+    if (isCorrect) { score += 0.125; sectionScores.p5 += 0.125; }
+  });
+
+  part6Data.forEach((item, i) => {
+    const qEl = document.getElementById(`q_p6_${i}`);
+    const input = document.getElementById(`p6_${i}`);
+    const fb = document.getElementById(`fb_p6_${i}`);
+    const isCorrect = checkKeywords(input.value, item.keywords);
+    qEl.classList.add(isCorrect ? "q-correct" : "q-wrong");
+    fb.innerHTML = isCorrect ? `<span class="ok">✔ Đúng</span>` : `<span class="no">✘ Sai. Gợi ý: ${item.cn}</span>`;
+    if (isCorrect) { score += 0.15; sectionScores.p6 += 0.15; }
+  });
+
+  part7Data.forEach((item, i) => {
+    const qEl = document.getElementById(`q_p7_${i}`);
+    const input = document.getElementById(`p7_${i}`);
+    const fb = document.getElementById(`fb_p7_${i}`);
+    const isCorrect = checkKeywords(input.value, item.keywords);
+    qEl.classList.add(isCorrect ? "q-correct" : "q-wrong");
+    fb.innerHTML = isCorrect ? `<span class="ok">✔ Đúng</span>` : `<span class="no">✘ Sai. Gợi ý: ${item.vi}</span>`;
+    if (isCorrect) { score += 0.15; sectionScores.p7 += 0.15; }
+  });
+
+  part8Questions.forEach((item, i) => {
+    const qEl = document.getElementById(`q_p8_${i}`);
+    const selected = document.querySelector(`input[name="p8_${i}"]:checked`);
+    const fb = document.getElementById(`fb_p8_${i}`);
+    const userVal = selected ? parseInt(selected.value) : -1;
+    const isCorrect = userVal === item.ans;
+    qEl.classList.add(isCorrect ? "q-correct" : "q-wrong");
+    fb.innerHTML = isCorrect ? `<span class="ok">✔ Đúng</span> <span class="exp">${item.exp || ""}</span>` : `<span class="no">✘ Sai. Đáp án đúng: ${item.opts[item.ans]}</span> <span class="exp">${item.exp || ""}</span>`;
+    if (isCorrect) { score += 0.15; sectionScores.p8 += 0.15; }
+  });
+
+  document.getElementById("fb_p9").innerHTML = `<span class="exp">Bài viết đã được ghi nhận. Giáo viên sẽ chấm tay phần này (tối đa 0,75 điểm).</span>`;
+
+  totalScore = Math.min(Math.round(score * 100) / 100, 10);
+  localStorage.setItem(SUBMITTED_KEY, JSON.stringify({ name, score: totalScore, time: new Date().toISOString() }));
+
+  document.getElementById("resName").textContent = name || "(Chưa nhập)";
+  document.getElementById("resClass").textContent = document.getElementById("studentClass").value.trim() || "(Chưa nhập)";
+  document.getElementById("resId").textContent = document.getElementById("studentId").value.trim() || "(Chưa nhập)";
+  document.getElementById("scoreDisplay").textContent = totalScore.toFixed(2);
+
+  document.getElementById("detailScore").innerHTML = `
+    <strong>Chi tiết điểm tự động (chưa gồm bài viết):</strong><br>
+    Phần 1 (Trắc nghiệm): ${sectionScores.p1.toFixed(2)} / 2,0<br>
+    Phần 2 (Đọc hiểu ABCD): ${sectionScores.p2.toFixed(2)} / 1,5<br>
+    Phần 3 (Đọc hiểu Đúng/Sai): ${sectionScores.p3.toFixed(2)} / 0,75<br>
+    Phần 4 (Sắp xếp câu): ${sectionScores.p4.toFixed(2)} / 1,5<br>
+    Phần 5 (Nối câu): ${sectionScores.p5.toFixed(2)} / 1,25<br>
+    Phần 6 (Dịch Trung → Việt): ${sectionScores.p6.toFixed(2)} / 1,5<br>
+    Phần 7 (Dịch Việt → Trung): ${sectionScores.p7.toFixed(2)} / 1,5<br>
+    Phần 8 (Điền từ vào đoạn văn): ${sectionScores.p8.toFixed(2)} / 0,75<br>
+    Phần 9 (Viết đoạn văn): ${sectionScores.p9.toFixed(2)} / 0,75 (giáo viên chấm tay)
+  `;
+  document.getElementById("teacherNote").textContent = "Lưu ý: Điểm trên là điểm tự động cho 8 phần trắc nghiệm/điền từ/dịch. Phần 9 (viết đoạn văn) giáo viên chấm tay và cộng thêm tối đa 0,75 điểm.";
+
+  document.getElementById("resultBox").style.display = "block";
+  document.getElementById("pdfBtn").style.display = "block";
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true; btn.textContent = "ĐÃ NỘP BÀI"; btn.style.background = "#888";
+
+  document.querySelectorAll("input, select, textarea").forEach(el => {
+    if (el.id !== "studentName" && el.id !== "studentClass" && el.id !== "studentId" && el.id !== "examDate") el.disabled = true;
+  });
+
+  document.getElementById("resultBox").scrollIntoView({ behavior: "smooth" });
+}
+
+/* =====================================================================
+   TẢI PDF TRỰC TIẾP
+   ===================================================================== */
+async function downloadPDF() {
+  const overlay = document.getElementById("pdfOverlay");
+  const fill = document.getElementById("pdfBarFill");
+  const pctEl = document.getElementById("pdfPct");
+  overlay.style.display = "flex";
+
+  const hiddenEls = [];
+  try {
+    const hideSelectors = [".btn-submit", ".btn-pdf", ".timer-bar", ".progress-bar-wrap", ".progress-text"];
+    hideSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => { hiddenEls.push({ el, prev: el.style.display }); el.style.display = "none"; });
+    });
+
+    const blocks = [];
+    const exam = document.getElementById("examPaper");
+    const cover = exam.querySelector(".cover"); if (cover) blocks.push(cover);
+    const infoBox = exam.querySelector(".info-box"); if (infoBox) blocks.push(infoBox);
+    Array.from(exam.children).forEach(child => {
+      if (child.classList.contains("section-title")) blocks.push(child);
+      else if (child.id && child.id.startsWith("part")) Array.from(child.children).forEach(gc => blocks.push(gc));
+      else if (child.id === "resultBox") blocks.push(child);
+    });
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+    const pageW = pdf.internal.pageSize.getWidth();
+    const pageH = pdf.internal.pageSize.getHeight();
+    const margin = 10;
+    const contentW = pageW - margin * 2;
+    const contentH = pageH - margin * 2;
+    let cursorY = margin;
+
+    for (let i = 0; i < blocks.length; i++) {
+      const el = blocks[i];
+      if (el.offsetWidth === 0 && el.offsetHeight === 0) continue;
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: "#ffffff", scrollX: 0, scrollY: -window.scrollY, windowWidth: document.documentElement.scrollWidth, logging: false });
+      const imgData = canvas.toDataURL("image/jpeg", 0.92);
+      const imgW = contentW;
+      const imgH = (canvas.height * imgW) / canvas.width;
+
+      if (imgH > contentH) {
+        const pageSliceH = contentH;
+        let remainingH = imgH, srcY = 0;
+        const pxPerMm = canvas.height / imgH;
+        while (remainingH > 0.5) {
+          const sliceH = Math.min(pageSliceH, remainingH);
+          const tmp = document.createElement("canvas");
+          tmp.width = canvas.width;
+          tmp.height = Math.round(sliceH * pxPerMm);
+          const ctx = tmp.getContext("2d");
+          ctx.drawImage(canvas, 0, Math.round(srcY * pxPerMm), canvas.width, tmp.height, 0, 0, canvas.width, tmp.height);
+          const sliceData = tmp.toDataURL("image/jpeg", 0.92);
+          if (cursorY + sliceH > pageH - margin) { pdf.addPage(); cursorY = margin; }
+          pdf.addImage(sliceData, "JPEG", margin, cursorY, imgW, sliceH);
+          cursorY += sliceH; srcY += sliceH; remainingH -= sliceH;
+        }
+      } else {
+        if (cursorY + imgH > pageH - margin) { pdf.addPage(); cursorY = margin; }
+        pdf.addImage(imgData, "JPEG", margin, cursorY, imgW, imgH);
+        cursorY += imgH;
+      }
+
+      const pct = Math.round(((i + 1) / blocks.length) * 100);
+      fill.style.width = pct + "%"; pctEl.textContent = pct + "%";
+      await new Promise(r => setTimeout(r, 20));
+    }
+
+    const name = document.getElementById("studentName").value.trim() || "HocSinh";
+    pdf.save(`KetQua_Thi_HSK2_De2_${name.replace(/\s+/g, "_")}.pdf`);
+    hiddenEls.forEach(({ el, prev }) => { el.style.display = prev || ""; });
+  } catch (err) {
+    console.error(err);
+    hiddenEls.forEach(({ el, prev }) => { el.style.display = prev || ""; });
+    alert("Có lỗi khi tạo PDF: " + err.message);
+  } finally {
+    overlay.style.display = "none"; fill.style.width = "0%"; pctEl.textContent = "0%";
+  }
+}
+
+/* =====================================================================
+   KHỞI TẠO
+   ===================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("examDate").value = today;
+  loadDraft();
+  const submitted = localStorage.getItem(SUBMITTED_KEY);
+  if (submitted) {
+    try {
+      const info = JSON.parse(submitted);
+      if (info && info.name) {
+        document.getElementById("studentName").value = info.name;
+        const note = document.createElement("div");
+        note.style.cssText = "background:#fff3cd;border:1px solid #ffe08a;padding:10px 16px;border-radius:8px;margin-bottom:15px;font-weight:600;color:#b35c00;";
+        note.textContent = "⚠ Đề số 2 này đã được nộp trước đó. Nếu muốn làm lại, hãy xóa dữ liệu trình duyệt (localStorage) hoặc mở tab ẩn danh.";
+        document.querySelector(".info-box").before(note);
+      }
+    } catch(e) {}
+  }
+  updateProgress();
+  startTimer();
+});
+</script>
+</body>
+</html>
